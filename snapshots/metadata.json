@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-04T06:18:19.137Z",
+  "generatedAt": "2026-12-05T14:40:38.348Z",
   "dashboards": [
     {
       "id": 1,
       "name": "Pasting Machine Dashboard",
       "snapshotPath": "snapshots/1-pasting-machine-dashboard.jpg",
-      "capturedAt": "2026-12-04T06:17:01.668Z",
+      "capturedAt": "2026-12-05T14:39:19.628Z",
       "status": "ok"
     },
     {
       "id": 2,
       "name": "Casting Machine Dashboard",
       "snapshotPath": "snapshots/2-casting-machine-dashboard.jpg",
-      "capturedAt": "2026-12-04T06:17:27.543Z",
+      "capturedAt": "2026-12-05T14:39:45.674Z",
       "status": "ok"
     },
     {
       "id": 3,
       "name": "Assembly Line 01 Dashboard",
       "snapshotPath": "snapshots/3-assembly-line-01-dashboard.jpg",
-      "capturedAt": "2026-12-04T06:17:52.699Z",
+      "capturedAt": "2026-12-05T14:40:12.009Z",
       "status": "ok"
     },
     {
       "id": 4,
       "name": "Assembly Line 02 Dashboard",
       "snapshotPath": "snapshots/4-assembly-line-02-dashboard.jpg",
-      "capturedAt": "2026-12-04T06:18:19.077Z",
+      "capturedAt": "2026-12-05T14:40:38.289Z",
       "status": "ok"
     }
   ]
