@@ -3,7 +3,7 @@
   const maps = [
     { name: 'Current State Value Stream Map | 2026.11.05', icon: 'CS', description: 'Explore the current process flow, activities and opportunities for improvement.', video: 'VSM/Current state VSM/ABM_Current_State_VSM_Readable.mp4', pdf: 'VSM/Current state VSM/Current state VSM ABM.pdf' },
     { name: 'Future State Value Stream Map | 2029.11.05', icon: 'FS', description: 'Explore the planned future process and improvement targets.', video: 'VSM/Future state VSM/ABM_Future_State_VSM_Readable.mp4', pdf: 'VSM/Future state VSM/Future state VSM ABM - Copy.pdf' },
-    { name: 'Action Plan', icon: 'AP', description: 'Access the action plan and supporting documents.', documents: [
+    { name: 'Action Plan | 2029.11.05', icon: 'AP', description: 'Access the action plan and supporting documents.', documents: [
       { name: 'Pillarwise Action Plan', path: 'VSM/Action Plan/Pillarwise Action Plan.pdf', type: 'PDF' },
       { name: 'Supplier Manual', path: 'VSM/Action Plan/Supplier Manual.pdf', type: 'PDF' },
       { name: 'QNFP', path: 'VSM/Action Plan/QNFP.xlsx', type: 'Excel' }
