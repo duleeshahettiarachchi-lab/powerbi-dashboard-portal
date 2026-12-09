@@ -2,7 +2,6 @@
   'use strict';
   const maps = [
     { name: 'Current State Value Stream Map | 2026.11.05', icon: 'CS', description: 'Explore the current process flow, activities and opportunities for improvement.', video: 'VSM/Current state VSM/ABM_Current_State_VSM_Readable.mp4', pdf: 'VSM/Current state VSM/Current state VSM ABM.pdf' },
-    { name: 'Intermediate State Value Stream Map', icon: 'IS', description: 'Explore the transition towards the improved process.', video: null, pdf: null },
     { name: 'Future State Value Stream Map | 2029.11.05', icon: 'FS', description: 'Explore the planned future process and improvement targets.', video: 'VSM/Future state VSM/ABM_Future_State_VSM_Readable.mp4', pdf: 'VSM/Future state VSM/Future state VSM ABM - Copy.pdf' }
   ];
   const grid = document.getElementById('vsmGrid');
