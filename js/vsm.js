@@ -13,12 +13,15 @@
     ] }
   ];
   const grid = document.getElementById('vsmGrid');
+  const resources = document.body.dataset.resourceView === 'manuals'
+    ? maps.filter(map => map.documents).map(map => ({ ...map, name: 'Manuals', icon: 'M', description: 'Browse manuals and supporting action plan documents.' }))
+    : maps;
   const dialog = document.getElementById('vsmPlayer');
   const video = document.getElementById('vsmVideo');
   function render() {
     const query = document.getElementById('vsmSearch').value.trim().toLowerCase();
     grid.replaceChildren();
-    const visible = maps.filter(map => [map.name, ...(map.documents || []).map(document => document.name)].join(' ').toLowerCase().includes(query));
+    const visible = resources.filter(map => [map.name, ...(map.documents || []).map(document => document.name)].join(' ').toLowerCase().includes(query));
     visible.forEach(map => {
       const card = document.createElement('article');
       card.className = 'dashboard-card';
