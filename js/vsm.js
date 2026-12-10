@@ -7,6 +7,7 @@
       { name: 'Pillarwise Action Plan', path: 'VSM/Action Plan/Pillarwise Action Plan.pdf', type: 'PDF' },
       { name: 'Supplier Manual', path: 'VSM/Action Plan/Supplier Manual.pdf', type: 'PDF' },
       { name: 'Supply Chain Improvement', path: 'VSM/Action Plan/Supply Chain Improvement.pdf', type: 'PDF' },
+      { name: 'Kaizen Manual', path: 'VSM/Action Plan/Kaizen Manual.pdf', type: 'PDF' },
       { name: 'QNFP', path: 'VSM/Action Plan/QNFP.xlsx', type: 'Excel' }
     ] }
   ];
