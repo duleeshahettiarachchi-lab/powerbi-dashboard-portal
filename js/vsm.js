@@ -3,7 +3,7 @@
   const maps = [
     { name: 'Current State Value Stream Map | 2026.11.05', icon: 'CS', description: 'Explore the current process flow, activities and opportunities for improvement.', video: 'VSM/Current state VSM/ABM_Current_State_VSM_Readable.mp4', pdf: 'VSM/Current state VSM/Current state VSM ABM.pdf' },
     { name: 'Future State Value Stream Map | 2029.11.05', icon: 'FS', description: 'Explore the planned future process and improvement targets.', video: 'VSM/Future state VSM/ABM_Future_State_VSM_Readable.mp4', pdf: 'VSM/Future state VSM/Future state VSM ABM - Copy.pdf' },
-    { name: 'Action Plan | 2029.11.05', icon: 'AP', description: 'Access the action plan and supporting documents.', documents: [
+    { name: 'Action Plan | 2029.11.05', icon: 'AP', description: 'Access the Pillarwise Action Plan.', documents: [
       { name: 'Pillarwise Action Plan', path: 'VSM/Action Plan/Pillarwise Action Plan.pdf', type: 'PDF', showInManuals: false },
       { name: 'Supplier Manual', path: 'VSM/Action Plan/Supplier Manual.pdf', type: 'PDF' },
       { name: 'Supply Chain Improvement', path: 'VSM/Action Plan/Supply Chain Improvement.pdf', type: 'PDF' },
@@ -15,7 +15,7 @@
   const grid = document.getElementById('vsmGrid');
   const resources = document.body.dataset.resourceView === 'manuals'
     ? maps.filter(map => map.documents).map(map => ({ ...map, name: 'Manuals', icon: 'M', description: 'Browse manuals and supporting action plan documents.', documents: map.documents.filter(document => document.showInManuals !== false) }))
-    : maps;
+    : maps.map(map => map.documents ? { ...map, documents: map.documents.filter(document => document.showInManuals === false) } : map);
   const dialog = document.getElementById('vsmPlayer');
   const video = document.getElementById('vsmVideo');
   function render() {
