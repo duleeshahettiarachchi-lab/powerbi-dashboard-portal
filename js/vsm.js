@@ -8,6 +8,7 @@
       { name: 'Supplier Manual', path: 'VSM/Action Plan/Supplier Manual.pdf', type: 'PDF' },
       { name: 'Supply Chain Improvement', path: 'VSM/Action Plan/Supply Chain Improvement.pdf', type: 'PDF' },
       { name: 'Kaizen Manual', path: 'VSM/Action Plan/Kaizen Manual.pdf', type: 'PDF' },
+      { name: 'Talent Management Manual', path: 'VSM/Action Plan/Talent Management Manual.pdf', type: 'PDF' },
       { name: 'QNFP', path: 'VSM/Action Plan/QNFP.xlsx', type: 'Excel' }
     ] }
   ];
