@@ -9,7 +9,8 @@
       { name: 'Supply Chain Improvement', path: 'VSM/Action Plan/Supply Chain Improvement.pdf', type: 'PDF' },
       { name: 'Kaizen Manual', path: 'VSM/Action Plan/Kaizen Manual.pdf', type: 'PDF' },
       { name: 'Talent Management Manual', path: 'VSM/Action Plan/Talent Management Manual.pdf', type: 'PDF' },
-      { name: 'QNFP', path: 'VSM/Action Plan/QNFP.xlsx', type: 'Excel' }
+      { name: 'QNFP', path: 'VSM/Action Plan/QNFP.xlsx', type: 'Excel' },
+      { name: 'Department wise Skill Matrix', path: 'VSM/Action Plan/Skill Evaluation format.zip', type: 'ZIP' }
     ] }
   ];
   const grid = document.getElementById('vsmGrid');
@@ -18,8 +19,8 @@
       .filter(document => document.showInManuals !== false)
       .map(document => ({
         name: document.name,
-        icon: document.type === 'PDF' ? 'PDF' : 'XLSX',
-        description: document.type === 'PDF' ? 'Open this PDF document in a new tab.' : 'Download this Excel workbook.',
+        icon: document.type === 'Excel' ? 'XLSX' : document.type,
+        description: document.type === 'PDF' ? 'Open this PDF document in a new tab.' : document.type === 'ZIP' ? 'Download the department wise skill matrix files as a ZIP archive.' : 'Download this Excel workbook.',
         documents: [document]
       })))
     : maps.map(map => map.documents ? { ...map, documents: map.documents.filter(document => document.showInManuals === false) } : map);
