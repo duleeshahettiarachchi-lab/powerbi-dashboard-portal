@@ -14,7 +14,7 @@
       { name: 'Daily Production Management System', path: 'VSM/Action Plan/Tracking Board, Improvement Board, IC & PC Cards.zip', type: 'ZIP', description: 'Download the tracking board, improvement board, and IC & PC cards as a ZIP archive.' },
       { name: 'TPM Audit Format', path: 'VSM/Action Plan/TPM Audit Format.pdf', type: 'PDF' },
       { name: 'SOP of LOTO System', path: 'VSM/Action Plan/ABM Loto system.pdf', type: 'PDF' },
-      { name: 'Pasting,Casting,COS & BM Stacher Health Check Sheets', path: 'VSM/Action Plan/Health check sheets.xlsx', type: 'Excel' }
+      { name: 'Pasting,Casting,COS & BM Stacher Health Check Sheets', path: 'VSM/Action Plan/Health check sheets.xlsx', type: 'Excel', buttonLabel: 'Download Excel' }
     ] }
   ];
   const grid = document.getElementById('vsmGrid');
@@ -43,7 +43,7 @@
         badge.className = 'status-badge available';
         badge.textContent = 'Available';
         card.querySelector('.card-action').innerHTML = map.documents.map(document =>
-          `<a class="snapshot-dashboard vsm-pdf" href="${encodeURI(document.path)}" ${document.type === 'PDF' ? 'target="_blank" rel="noopener"' : 'download'} aria-label="${document.type === 'PDF' ? 'View' : 'Download'} ${document.name} (${document.type}${document.type === 'PDF' ? ', opens in new tab' : ''})">${document.name} (${document.type}) ${document.type === 'PDF' ? '↗' : '↓'}</a>`
+          `<a class="snapshot-dashboard vsm-pdf" href="${encodeURI(document.path)}" ${document.type === 'PDF' ? 'target="_blank" rel="noopener"' : 'download'} aria-label="${document.type === 'PDF' ? 'View' : 'Download'} ${document.name} (${document.type}${document.type === 'PDF' ? ', opens in new tab' : ''})">${document.buttonLabel || `${document.name} (${document.type}) ${document.type === 'PDF' ? '↗' : '↓'}`}</a>`
         ).join('');
       }
       if (map.video) card.querySelector('button').addEventListener('click', () => {
