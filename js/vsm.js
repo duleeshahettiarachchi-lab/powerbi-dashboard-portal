@@ -14,7 +14,14 @@
   ];
   const grid = document.getElementById('vsmGrid');
   const resources = document.body.dataset.resourceView === 'manuals'
-    ? maps.filter(map => map.documents).map(map => ({ ...map, name: 'Manuals', icon: 'M', description: 'Browse manuals and supporting action plan documents.', documents: map.documents.filter(document => document.showInManuals !== false) }))
+    ? maps.flatMap(map => (map.documents || [])
+      .filter(document => document.showInManuals !== false)
+      .map(document => ({
+        name: document.name,
+        icon: document.type === 'PDF' ? 'PDF' : 'XLSX',
+        description: document.type === 'PDF' ? 'Open this PDF document in a new tab.' : 'Download this Excel workbook.',
+        documents: [document]
+      })))
     : maps.map(map => map.documents ? { ...map, documents: map.documents.filter(document => document.showInManuals === false) } : map);
   const dialog = document.getElementById('vsmPlayer');
   const video = document.getElementById('vsmVideo');
