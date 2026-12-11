@@ -12,7 +12,8 @@
       { name: 'QNFP', path: 'VSM/Action Plan/QNFP.xlsx', type: 'Excel' },
       { name: 'Department wise Skill Matrix', path: 'VSM/Action Plan/Skill Evaluation format.zip', type: 'ZIP', description: 'Download the department wise skill matrix files as a ZIP archive.' },
       { name: 'Daily Production Management System', path: 'VSM/Action Plan/Tracking Board, Improvement Board, IC & PC Cards.zip', type: 'ZIP', description: 'Download the tracking board, improvement board, and IC & PC cards as a ZIP archive.' },
-      { name: 'TPM Audit Format', path: 'VSM/Action Plan/TPM Audit Format.pdf', type: 'PDF' }
+      { name: 'TPM Audit Format', path: 'VSM/Action Plan/TPM Audit Format.pdf', type: 'PDF' },
+      { name: 'SOP of LOTO System', path: 'VSM/Action Plan/ABM Loto system.pdf', type: 'PDF' }
     ] }
   ];
   const grid = document.getElementById('vsmGrid');
