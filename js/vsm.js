@@ -14,7 +14,8 @@
       { name: 'Daily Production Management System', path: 'VSM/Action Plan/Tracking Board, Improvement Board, IC & PC Cards.zip', type: 'ZIP', description: 'Download the tracking board, improvement board, and IC & PC cards as a ZIP archive.' },
       { name: 'TPM Audit Format', path: 'VSM/Action Plan/TPM Audit Format.pdf', type: 'PDF' },
       { name: 'SOP of LOTO System', path: 'VSM/Action Plan/ABM Loto system.pdf', type: 'PDF' },
-      { name: 'Pasting,Casting,COS & BM Stacher Health Check Sheets', path: 'VSM/Action Plan/Health check sheets.xlsx', type: 'Excel', buttonLabel: 'Download Excel' }
+      { name: 'Pasting,Casting,COS & BM Stacher Health Check Sheets', path: 'VSM/Action Plan/Health check sheets.xlsx', type: 'Excel', buttonLabel: 'Download Excel' },
+      { name: 'SMED Worksheet', path: 'VSM/Action Plan/Smed Work Sheet.pdf', type: 'PDF' }
     ] }
   ];
   const grid = document.getElementById('vsmGrid');
