@@ -55,6 +55,10 @@ const assert = require('node:assert/strict');
   for (const route of ['dashboards','value-stream-maps','manuals']) {
    await page.goto(base+'/'+route+'.html');
    await page.locator('.dashboard-card').first().waitFor();
+   for (const [selector, expected] of [['.open-dashboard.enabled','rgb(237, 28, 36)'],['.snapshot-dashboard','rgb(17, 17, 17)']]) {
+    const colors=await page.locator(selector).evaluateAll(elements=>elements.map(el=>({background:getComputedStyle(el).backgroundColor,color:getComputedStyle(el).color})));
+    for (const color of colors) { assert.equal(color.background,expected); assert.equal(color.color,'rgb(255, 255, 255)'); }
+   }
    const search=page.locator('input[type="search"]');
    const original=await page.locator('.dashboard-card:visible').count();
    await search.fill('no-matching-resource-xyz');
