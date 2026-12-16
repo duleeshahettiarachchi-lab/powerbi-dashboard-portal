@@ -52,7 +52,37 @@ const assert = require('node:assert/strict');
   await page.getByRole('heading',{name:'BI Dashboards',exact:true}).waitFor();
   await page.waitForFunction(() => document.getElementById('dashboardGrid').textContent.length > 0);
   assert.equal(await page.locator('.site-nav a[href="value-stream-maps.html"]').evaluate(el=>getComputedStyle(el).textTransform),'none');
+  for (const route of ['dashboards','value-stream-maps','manuals']) {
+   await page.goto(base+'/'+route+'.html');
+   await page.locator('.dashboard-card').first().waitFor();
+   const search=page.locator('input[type="search"]');
+   const original=await page.locator('.dashboard-card:visible').count();
+   await search.fill('no-matching-resource-xyz');
+   await search.press('ArrowRight');
+   assert.equal(await page.locator('.dashboard-card:visible').count(),0);
+   await search.fill('');
+   await search.press('ArrowRight');
+   assert.equal(await page.locator('.dashboard-card:visible').count(),original);
+   for (const width of [1366,768,390]) {
+    await page.setViewportSize({width,height:900});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), route+' overflow '+width);
+    if(width!==768) await page.screenshot({path:path.join(process.env.TEMP,'portal-'+route+'-'+width+'.png'),fullPage:true});
+   }
+   if(route==='value-stream-maps') {
+    await page.getByRole('button',{name:/Watch Video/}).first().click();
+    assert(await page.locator('#vsmPlayer').isVisible());
+    await page.locator('#vsmClose').click();
+    assert(!(await page.locator('#vsmPlayer').isVisible()));
+   }
+  }
+  await page.route('**/api/session',route=>route.fulfill({json:{role:null}}));
+  await page.goto(base+'/login.html');
+  await page.locator('#authPassword').waitFor();
+  await page.getByRole('button',{name:'Show password'}).click();
+  assert.equal(await page.locator('#authPassword').getAttribute('type'),'text');
+  await page.getByRole('button',{name:'Hide password'}).click();
+  await page.screenshot({path:path.join(process.env.TEMP,'portal-login.png'),fullPage:true});
   assert.deepEqual(errors,[]);
-  console.log('PASS: landing page, 10 distinct photos, photo decoding, wraparound, shuffle, autoplay, pause, responsive widths, dashboard navigation, VSMs casing.');
+  console.log('PASS: landing page, 10 distinct photos, photo decoding, wraparound, shuffle, autoplay, pause, responsive widths, dashboard navigation, VSMs casing, resource search, video dialog, page layouts, sign-in controls.');
  } finally { if(browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
