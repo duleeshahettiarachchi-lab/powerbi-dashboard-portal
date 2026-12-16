@@ -11,12 +11,23 @@
     clearInterval(timer);
     pause.textContent = playing ? 'Pause' : 'Play';
     pause.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+    const backgroundPause = document.getElementById('homeBackgroundPause');
+    if (backgroundPause) {
+      backgroundPause.textContent = playing ? 'Pause' : 'Play';
+      backgroundPause.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+    }
     if (playing && !document.hidden && selected.length > 1) timer = setInterval(() => show(position + 1), 6000);
   }
   function show(next) {
     if (!selected.length) return;
     position = (next + selected.length) % selected.length;
     const photo = selected[position];
+    const background = document.getElementById('homeBackgroundPhoto');
+    if (background) {
+      background.src = photo.src;
+      background.alt = 'TPM training program event photo ' + (position + 1) + ' of ' + selected.length;
+      document.getElementById('homeBackgroundPosition').textContent = (position + 1) + ' / ' + selected.length;
+    }
     document.getElementById('photoError').hidden = true;
     image.alt = photo.collection + ' — event photo ' + (position + 1) + ' of ' + selected.length;
     image.src = photo.src;
@@ -48,6 +59,12 @@
   document.getElementById('nextPhoto').onclick = () => { show(position + 1); schedule(); };
   document.getElementById('shufflePhotos').onclick = shuffle;
   pause.onclick = () => { playing = !playing; schedule(); };
+  const backgroundPause = document.getElementById('homeBackgroundPause');
+  if (backgroundPause) backgroundPause.onclick = () => { playing = !playing; schedule(); backgroundPause.textContent = playing ? 'Pause' : 'Play'; backgroundPause.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow'); };
+  const backgroundPrevious = document.getElementById('homeBackgroundPrevious');
+  if (backgroundPrevious) backgroundPrevious.onclick = () => { show(position - 1); schedule(); };
+  const backgroundNext = document.getElementById('homeBackgroundNext');
+  if (backgroundNext) backgroundNext.onclick = () => { show(position + 1); schedule(); };
   stage.onkeydown = event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault(); show(position + (event.key === 'ArrowLeft' ? -1 : 1)); schedule();

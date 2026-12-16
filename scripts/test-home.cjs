@@ -35,7 +35,7 @@ const assert = require('node:assert/strict');
   assert.equal(await page.locator('#eventPhoto').getAttribute('src'),selected[0]);
   await page.getByRole('button',{name:'Previous photo',exact:true}).click();
   assert.equal(await page.locator('#eventPhoto').getAttribute('src'),selected[9]);
-  await page.getByRole('button',{name:'Shuffle photos'}).click();
+  await page.getByRole('button',{name:'Next photo',exact:true}).click();
   await page.getByRole('button',{name:'Play slideshow',exact:true}).click();
   await page.waitForTimeout(6200);
   assert.equal(await page.locator('#eventPosition').textContent(),'2 / 10');

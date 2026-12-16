@@ -15,7 +15,7 @@
   <script src="js/pwa.js" defer></script>
   <link rel="icon" href="favicon.ico?v=20260916" type="image/x-icon">
   <link rel="stylesheet" href="css/portal-theme.css?v=20261216-buttons">
-  <link rel="stylesheet" href="css/home.css?v=20261216-buttons">
+  <link rel="stylesheet" href="css/home.css?v=20261216-background">
 </head>
 <body class="home-page">
   <div class="site-shell">
@@ -42,6 +42,16 @@
     <main class="home-main">
       <div class="home-intro-bar"><span>ABM / Ratmalana Plant</span><span>People. Performance. Progress.</span></div>
       <div class="home-content">
+        <section class="home-background-slideshow" aria-label="TPM training program slideshow">
+          <img id="homeBackgroundPhoto" alt="" decoding="async">
+          <div class="home-background-overlay">
+            <p>Associated Battery Manufacturers (Ceylon) Limited</p>
+            <h1>Total Productive<br>Maintenance</h1>
+            <h2>Training Program Journey</h2>
+            <span class="home-background-badge">2ND BATCH</span>
+          </div>
+          <div class="home-background-controls"><button id="homeBackgroundPrevious" type="button" aria-label="Previous photo">&#8592;</button><button id="homeBackgroundPause" type="button" aria-label="Pause slideshow">Pause</button><button id="homeBackgroundNext" type="button" aria-label="Next photo">&#8594;</button><span id="homeBackgroundPosition">1 / 10</span></div>
+        </section>
         <div class="home-hero">
           <section class="hero-story" aria-labelledby="homeTitle">
             <p class="home-kicker"><span class="status-dot"></span> Associated Battery Manufacturers</p>
