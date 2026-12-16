@@ -896,6 +896,9 @@ body.slideshow-fullscreen .slideshow-floating-controls {
   display: none !important;
 }
 @media (max-width: 1050px) {
+  .header-inner { flex-wrap: wrap; gap: 8px; padding-top: 12px; }
+  .site-nav { flex-wrap: wrap; }
+  .site-nav a, .logout-button { min-height: 44px; }
   .dashboard-grid { grid-template-columns: repeat(3, 1fr); }
   .hero-inner { grid-template-columns: 1fr 1fr; gap: 35px; }
 }

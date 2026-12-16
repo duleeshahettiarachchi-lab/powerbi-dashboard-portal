@@ -1,0 +1,58 @@
+﻿(function () {
+  'use strict';
+  const photos = window.EVENT_PHOTOS || [];
+  const image = document.getElementById('eventPhoto');
+  const dots = document.getElementById('eventDots');
+  const pause = document.getElementById('pausePhotos');
+  const stage = document.getElementById('eventStage');
+  let selected = [], position = 0, timer;
+  let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function schedule() {
+    clearInterval(timer);
+    pause.textContent = playing ? 'Pause' : 'Play';
+    pause.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+    if (playing && !document.hidden && selected.length > 1) timer = setInterval(() => show(position + 1), 6000);
+  }
+  function show(next) {
+    if (!selected.length) return;
+    position = (next + selected.length) % selected.length;
+    const photo = selected[position];
+    document.getElementById('photoError').hidden = true;
+    image.alt = photo.collection + ' — event photo ' + (position + 1) + ' of ' + selected.length;
+    image.src = photo.src;
+    document.getElementById('eventCollection').textContent = photo.collection;
+    document.getElementById('eventPosition').textContent = (position + 1) + ' / ' + selected.length;
+    Array.from(dots.children).forEach((dot, i) => dot.setAttribute('aria-current', String(i === position)));
+    const preload = new Image();
+    preload.src = selected[(position + 1) % selected.length].src;
+  }
+  function shuffle() {
+    const pool = photos.slice();
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    selected = pool.slice(0, 10);
+    dots.replaceChildren();
+    selected.forEach((photo, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button'; dot.setAttribute('aria-label', 'Show photo ' + (i + 1));
+      dot.onclick = () => { show(i); schedule(); };
+      dots.appendChild(dot);
+    });
+    document.getElementById('photoCount').textContent = selected.length + ' of ' + photos.length + ' photos';
+    show(0); schedule();
+  }
+  image.onerror = () => { document.getElementById('photoError').hidden = false; };
+  document.getElementById('previousPhoto').onclick = () => { show(position - 1); schedule(); };
+  document.getElementById('nextPhoto').onclick = () => { show(position + 1); schedule(); };
+  document.getElementById('shufflePhotos').onclick = shuffle;
+  pause.onclick = () => { playing = !playing; schedule(); };
+  stage.onkeydown = event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault(); show(position + (event.key === 'ArrowLeft' ? -1 : 1)); schedule();
+    }
+  };
+  document.addEventListener('visibilitychange', schedule);
+  shuffle();
+})();

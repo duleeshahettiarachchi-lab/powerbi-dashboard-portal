@@ -1,0 +1,58 @@
+﻿const { chromium } = require('playwright');
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+(async () => {
+ const root = path.resolve('_site');
+ const server = http.createServer((req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  if (url.pathname === '/api/session') { res.setHeader('Content-Type','application/json'); return res.end(JSON.stringify({role:'user'})); }
+  const file = path.join(root, decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
+  if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); return res.end(); }
+  res.setHeader('Content-Type', ({'.html':'text/html','.js':'application/javascript','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.webmanifest':'application/manifest+json'})[path.extname(file)] || 'application/octet-stream');
+  fs.createReadStream(file).pipe(res);
+ });
+ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+ let browser;
+ try {
+  browser = await chromium.launch({channel:'chrome',headless:true});
+  const page = await browser.newPage({viewport:{width:1366,height:900}, reducedMotion:'reduce'});
+  const errors=[]; page.on('pageerror', e => errors.push(e.message));
+  const base='http://127.0.0.1:'+server.address().port;
+  await page.goto(base);
+  await page.locator('#eventPhoto').evaluate(img => img.decode());
+  assert.equal(await page.title(), 'Home | Dashboard Portal');
+  assert.equal(await page.locator('#eventDots button').count(),10);
+  assert.equal(await page.locator('#photoCount').textContent(),'10 of 302 photos');
+  const selected=[];
+  for(let i=0;i<10;i++) {
+   selected.push(await page.locator('#eventPhoto').getAttribute('src'));
+   await page.locator('#eventPhoto').evaluate(img => img.decode());
+   await page.getByRole('button',{name:'Next photo',exact:true}).click();
+  }
+  assert.equal(new Set(selected).size,10);
+  assert.equal(await page.locator('#eventPhoto').getAttribute('src'),selected[0]);
+  await page.getByRole('button',{name:'Previous photo',exact:true}).click();
+  assert.equal(await page.locator('#eventPhoto').getAttribute('src'),selected[9]);
+  await page.getByRole('button',{name:'Shuffle photos'}).click();
+  await page.getByRole('button',{name:'Play slideshow',exact:true}).click();
+  await page.waitForTimeout(6200);
+  assert.equal(await page.locator('#eventPosition').textContent(),'2 / 10');
+  await page.getByRole('button',{name:'Pause slideshow',exact:true}).click();
+  await page.waitForTimeout(6200);
+  assert.equal(await page.locator('#eventPosition').textContent(),'2 / 10');
+  await page.screenshot({path:path.join(process.env.TEMP,'portal-home-desktop.png'),fullPage:true});
+  for(const width of [768,390]) {
+   await page.setViewportSize({width,height:900});
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), 'Horizontal overflow at '+width);
+  }
+  await page.screenshot({path:path.join(process.env.TEMP,'portal-home-mobile.png'),fullPage:true});
+  await page.getByRole('link',{name:'Dashboards',exact:true}).click();
+  await page.getByRole('heading',{name:'BI Dashboards',exact:true}).waitFor();
+  assert((await page.locator('#dashboardGrid').textContent()).length>0);
+  assert.equal(await page.locator('.site-nav a[href="value-stream-maps.html"]').evaluate(el=>getComputedStyle(el).textTransform),'none');
+  assert.deepEqual(errors,[]);
+  console.log('PASS: landing page, 10 distinct photos, photo decoding, wraparound, shuffle, autoplay, pause, responsive widths, dashboard navigation, VSMs casing.');
+ } finally { if(browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
+})().catch(e=>{console.error(e);process.exitCode=1;});
