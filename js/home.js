@@ -25,6 +25,7 @@
     const background = document.getElementById('homeBackgroundPhoto');
     if (background) {
       background.src = photo.src;
+      background.style.objectPosition = `${(photo.focusX || .5) * 100}% ${(photo.focusY || .5) * 100}%`;
       const slideshow = document.querySelector('.home-background-slideshow');
       slideshow.style.setProperty('--slideshow-bg', `url("${photo.src}")`);
       slideshow.style.backgroundImage = `url("${photo.src}")`;
