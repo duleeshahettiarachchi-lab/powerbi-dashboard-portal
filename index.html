@@ -14,9 +14,9 @@
   <link rel="apple-touch-icon" href="assets/icon-192.png?v=20260916">
   <script src="js/pwa.js" defer></script>
   <link rel="icon" href="favicon.ico?v=20260916" type="image/x-icon">
-  <link rel="stylesheet" href="css/home.css?v=20261216-policy">
+  <link rel="stylesheet" href="css/home.css?v=20261216-premium">
 </head>
-<body>
+<body class="home-page">
   <div class="site-shell">
     <header class="site-header">
       <div class="header-inner">
@@ -39,10 +39,18 @@
     </header>
 
     <main class="home-main">
-      <section class="page-banner"><div class="page-banner-inner"><h1>Home</h1></div></section>
+      <div class="home-intro-bar"><span>ABM / Ratmalana Plant</span><span>People. Performance. Progress.</span></div>
       <div class="home-content">
+        <div class="home-hero">
+          <section class="hero-story" aria-labelledby="homeTitle">
+            <p class="home-kicker"><span class="status-dot"></span> Together, we improve</p>
+            <h1 id="homeTitle">Excellence.<br>Built <em>every day.</em></h1>
+            <p class="hero-description">Our people power our progress. Discover the moments, standards and shared commitment shaping manufacturing excellence at ABM.</p>
+            <div class="hero-actions"><a class="primary-action" href="dashboards.html">Explore dashboards <span aria-hidden="true">&#8599;</span></a><a class="secondary-action" href="#policyTitle">Our TPM policy <span aria-hidden="true">&#8595;</span></a></div>
+            <div class="hero-signoff"><span class="signoff-line"></span><span>Total participation.<br>Continuous improvement.</span></div>
+          </section>
         <section class="events-panel" aria-labelledby="eventsTitle" aria-roledescription="carousel">
-          <div class="home-section-heading"><div><p class="home-kicker">Our people. Our progress.</p><h2 id="eventsTitle">Important Events</h2></div><span class="photo-count" id="photoCount">10 moments</span></div>
+          <div class="home-section-heading"><div><p class="home-kicker">Life at ABM</p><h2 id="eventsTitle">Important Events</h2></div><span class="photo-count" id="photoCount">10 moments</span></div>
           <div class="event-stage" id="eventStage" tabindex="0" aria-label="Event photos. Use left and right arrow keys to navigate.">
             <img id="eventPhoto" alt="" decoding="async">
             <div class="event-caption"><span id="eventCollection"></span><span id="eventPosition"></span></div>
@@ -54,13 +62,19 @@
             <button id="shufflePhotos" type="button">Shuffle photos &#8635;</button>
           </div>
         </section>
-        <aside class="policy-panel" aria-labelledby="policyTitle">
-          <div class="policy-mark" aria-hidden="true">TPM</div>
-          <p class="home-kicker">Our commitment</p>
-          <h2 id="policyTitle">TPM Policy Display Statement</h2>
+        </div>
+        <section class="ambitions" aria-labelledby="ambitionsTitle">
+          <div class="ambitions-intro"><p class="home-kicker">Our shared ambition</p><h2 id="ambitionsTitle">One team. <br>Four zero goals.</h2></div>
+          <div class="ambition"><span class="ambition-number">0<span aria-hidden="true">.</span></span><h3>Accidents</h3><p>Safety in every action</p></div>
+          <div class="ambition"><span class="ambition-number">0<span aria-hidden="true">.</span></span><h3>Defects</h3><p>Quality in every detail</p></div>
+          <div class="ambition"><span class="ambition-number">0<span aria-hidden="true">.</span></span><h3>Breakdowns</h3><p>Reliability every day</p></div>
+          <div class="ambition"><span class="ambition-number">0<span aria-hidden="true">.</span></span><h3>Losses</h3><p>Value in every process</p></div>
+        </section>
+        <section class="policy-panel" aria-labelledby="policyTitle">
+          <div class="policy-heading"><div><p class="home-kicker">01 / Our commitment</p><h2 id="policyTitle">A shared standard.<br><span>A stronger tomorrow.</span></h2></div><div class="policy-heading-note"><span class="policy-mark">TPM</span><p>Total Productive Maintenance<br>Policy Display Statement</p></div></div>
           <div class="policy-statements">
             <section lang="en" aria-labelledby="policyEnglish">
-              <h3 id="policyEnglish">English</h3>
+              <h3 id="policyEnglish"><span>EN</span> English statement</h3>
               <p>We, at Associated Battery Manufacturers (Pvt) Ltd., Ratmalana Plant, are committed to implementing Total Productive Maintenance through total employee participation to achieve zero accidents, zero defects, zero breakdowns, and zero losses. We shall continuously improve equipment reliability, product quality, workplace safety, productivity, cost efficiency, and employee capability through TPM pillar activities, disciplined standards, and teamwork, with the objective of achieving manufacturing excellence and readiness for the JIPM TPM Award.</p>
             </section>
             <section lang="si" aria-labelledby="policySinhala">
@@ -68,8 +82,13 @@
               <p>අපි, රත්මලාන පිහිටි Associated Battery Manufacturers (Pvt) Ltd. ආයතනය, සියලුම සේවක සහභාගිත්වය මත පදනම් වූ සම්පූර්ණ නිෂ්පාදන නඩත්තු ක්‍රමවේදය — Total Productive Maintenance (TPM) — ක්‍රියාත්මක කිරීම සඳහා කැපවී සිටිමු. සමම ක්‍රමසේදය තුළින් අනුරු ශූනය කිරීම, වදෝෂ ශූනය කිරීම, යන්ත්‍ර බිඳවැටීම්ප ශූනය කිරීම සහ සියලු ආකාරවේ නාස්ති හා අලාභ ශූනය කිරීම අපසේ ප්‍රධාන අරමුණ සේ. TPM කුළුණු ක්‍රියාකාරකම්, විධිමත් ප්‍රමිතීන්, කණ්ඩායම් වැඩපිළිසවළ සහ විනයානුකූල වැඩ සංේකෘතිය හරහා, අපසේ යන්ත්‍වරෝපකරණ විශ්වාසනීයත්තවය, නිෂ්පාදන ගුණාත්තමකභාවය, වස්තවා ස්තථාන ආරක්ෂාව, නිෂ්පාදන ඵලදායීතාව, වියදම්ප කාර්යක්ෂමතාව සහ වස්තවක කුසලතා අඛණ්ඩව වැඩිදියුණු කිරීමට අපි බැඳී සිටිමු. සමම ප්‍රතිපත්තිය තුළින් අපසේ ඉලක්කය වන්සන් නිෂ්පාදන විශිෂ්ටත්තවය ළඟා කර ගැනීම සහ JIPM TPM සම්පමානය සඳහා සුදුසු මට්ටමකට අපවේ ආයතනය සූදානම්ප කිරීමයි.</p>
             </section>
           </div>
-          <a class="home-dashboard-link" href="dashboards.html">Explore BI Dashboards <span aria-hidden="true">&#8599;</span></a>
-        </aside>
+          <div class="policy-footnote"><span>Driven by people. Guided by standards.</span><span>Ratmalana Plant / ABM</span></div>
+        </section>
+        <section class="portal-links" aria-label="Explore the portal">
+          <a href="dashboards.html"><span class="link-number">01</span><div><h2>Performance, in focus.</h2><p>Explore BI dashboards</p></div><span aria-hidden="true">&#8599;</span></a>
+          <a href="value-stream-maps.html"><span class="link-number">02</span><div><h2>See the bigger picture.</h2><p>Explore value stream maps</p></div><span aria-hidden="true">&#8599;</span></a>
+          <a href="manuals.html"><span class="link-number">03</span><div><h2>Knowledge to build on.</h2><p>Browse manuals</p></div><span aria-hidden="true">&#8599;</span></a>
+        </section>
       </div>
     </main>
 

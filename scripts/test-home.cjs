@@ -1,4 +1,4 @@
-﻿const { chromium } = require('playwright');
+const { chromium } = require('playwright');
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -50,7 +50,7 @@ const assert = require('node:assert/strict');
   await page.screenshot({path:path.join(process.env.TEMP,'portal-home-mobile.png'),fullPage:true});
   await page.getByRole('link',{name:'Dashboards',exact:true}).click();
   await page.getByRole('heading',{name:'BI Dashboards',exact:true}).waitFor();
-  assert((await page.locator('#dashboardGrid').textContent()).length>0);
+  await page.waitForFunction(() => document.getElementById('dashboardGrid').textContent.length > 0);
   assert.equal(await page.locator('.site-nav a[href="value-stream-maps.html"]').evaluate(el=>getComputedStyle(el).textTransform),'none');
   assert.deepEqual(errors,[]);
   console.log('PASS: landing page, 10 distinct photos, photo decoding, wraparound, shuffle, autoplay, pause, responsive widths, dashboard navigation, VSMs casing.');
