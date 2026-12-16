@@ -14,8 +14,8 @@ window.EVENT_PHOTOS = [
     "width": 1084,
     "height": 1440,
     "faceCount": 2,
-    "focusX": 0.768,
-    "focusY": 0.526
+    "focusX": 0.68,
+    "focusY": 0.34
   },
   {
     "src": "assets/events/tpm-003.jpg",
