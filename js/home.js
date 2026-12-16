@@ -25,6 +25,9 @@
     const background = document.getElementById('homeBackgroundPhoto');
     if (background) {
       background.src = photo.src;
+      const slideshow = document.querySelector('.home-background-slideshow');
+      slideshow.style.setProperty('--slideshow-bg', `url("${photo.src}")`);
+      slideshow.style.backgroundImage = `url("${photo.src}")`;
       background.alt = 'TPM training program event photo ' + (position + 1) + ' of ' + selected.length;
       document.getElementById('homeBackgroundPosition').textContent = (position + 1) + ' / ' + selected.length;
     }

@@ -7,15 +7,16 @@
 .home-intro-bar { width: min(1280px, calc(100% - 64px)); margin: 0 auto; padding: 22px 0; display: flex; justify-content: space-between; font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: #6d737e; }
 .home-content { width: min(1280px, calc(100% - 64px)); margin: 0 auto 64px; }
 .home-hero { display: none; }
-.home-background-slideshow { position: relative; height: min(620px, 68vh); min-height: 470px; overflow: hidden; background: #171e29; border-radius: 4px; color: #fff; }
-.home-background-slideshow > img { width: 100%; height: 100%; display: block; object-fit: contain; background: #171e29; }
-.home-background-slideshow::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,18,33,.34) 0%, rgba(8,18,33,.14) 48%, rgba(8,18,33,.04) 100%); pointer-events: none; }
-.home-background-overlay { position: absolute; z-index: 1; inset: 0 auto 0 0; width: min(720px, 70%); padding: clamp(42px, 7vw, 92px) clamp(28px, 6vw, 72px); display: flex; flex-direction: column; justify-content: center; }
+.home-background-slideshow { position: relative; height: min(620px, 68vh); min-height: 470px; overflow: hidden; background: #171e29; background-image: var(--slideshow-bg); background-position: center; background-size: cover; border-radius: 4px; color: #fff; }
+.home-background-slideshow::before { content: ''; position: absolute; z-index: 0; inset: -18px; background-image: var(--slideshow-bg); background-position: center; background-size: cover; filter: blur(14px); opacity: .9; transform: scale(1.04); }
+.home-background-slideshow > img { position: relative; z-index: 1; width: 100%; height: 100%; display: block; object-fit: contain; background: transparent; }
+.home-background-slideshow::after { content: ''; position: absolute; z-index: 2; inset: 0; background: linear-gradient(90deg, rgba(8,18,33,.22) 0%, rgba(8,18,33,.08) 48%, rgba(8,18,33,.03) 100%); pointer-events: none; }
+.home-background-overlay { position: absolute; z-index: 3; inset: 0 auto 0 0; width: min(720px, 70%); padding: clamp(42px, 7vw, 92px) clamp(28px, 6vw, 72px); display: flex; flex-direction: column; justify-content: center; }
 .home-background-overlay p { margin: 0 0 62px; color: #fff; font-size: clamp(.8rem, 1.3vw, 1.05rem); font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
 .home-background-overlay h1 { margin: 0; color: #fff; font-size: clamp(2.6rem, 5.6vw, 5rem); line-height: 1.08; text-transform: uppercase; letter-spacing: -.035em; }
 .home-background-overlay h2 { margin: 24px 0 28px; color: #fff; font-size: clamp(1.45rem, 2.7vw, 2.4rem); font-weight: 400; }
 .home-background-badge { align-self: flex-start; padding: 12px 18px; background: #ed1c24; color: #fff; font-size: clamp(1rem, 1.8vw, 1.5rem); font-weight: 800; }
-.home-background-controls { position: absolute; z-index: 2; right: 24px; bottom: 20px; display: flex; align-items: center; gap: 7px; }
+.home-background-controls { position: absolute; z-index: 4; right: 24px; bottom: 20px; display: flex; align-items: center; gap: 7px; }
 .home-background-controls button { min-height: 34px; padding: 6px 10px; border: 1px solid #ffffff80; background: #111827aa; color: #fff; border-radius: 3px; cursor: pointer; font-size: .7rem; }
 .home-background-controls button:hover { background: #ed1c24; border-color: #ed1c24; }
 .home-background-controls span { margin-left: 8px; color: #fff; font-size: .7rem; }
