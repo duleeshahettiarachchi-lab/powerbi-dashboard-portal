@@ -8,11 +8,11 @@
 .site-footer { background: #171e29; border-top: 0; }
 .footer-inner, .section, .page-banner-inner { width: min(1280px, calc(100% - 64px)); }
 .page-banner { border-bottom: 0; }
-.page-banner-inner { padding: 34px 0 18px; }
-.page-banner .page-eyebrow { display: flex; align-items: center; gap: 10px; font-size: .62rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #c71925; margin-bottom: 20px; }
+.page-banner-inner { padding: 16px 0 12px; }
+.page-banner .page-eyebrow { display: flex; align-items: center; gap: 10px; font-size: .58rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #c71925; margin-bottom: 7px; }
 .page-eyebrow::before { content: ''; width: 20px; height: 3px; background: #ed1c24; }
-.page-banner h1 { font-size: clamp(2.1rem,4vw,3.4rem); font-weight: 650; letter-spacing: -.05em; text-transform: none; color: #171b24; line-height: 1.12; }
-.page-banner .page-description { margin-top: 10px; color: #646b76; font-size: .88rem; line-height: 1.65; }
+.page-banner h1 { font-size: clamp(1.8rem,3vw,2.7rem); font-weight: 650; letter-spacing: -.05em; text-transform: none; color: #171b24; line-height: 1.08; }
+.page-banner .page-description { margin-top: 5px; color: #646b76; font-size: .8rem; line-height: 1.45; }
 .section { padding: 14px 0 64px; }
 .dashboard-toolbar { padding: 14px 18px; background: #f5f6f8; border-radius: 8px; margin-bottom: 20px; }
 .search-box input { border-radius: 5px; font-size: .88rem; }
