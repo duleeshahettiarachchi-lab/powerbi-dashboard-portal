@@ -20,6 +20,9 @@
 .home-background-controls button { min-height: 34px; padding: 6px 10px; border: 1px solid #ffffff80; background: #111827aa; color: #fff; border-radius: 3px; cursor: pointer; font-size: .7rem; }
 .home-background-controls button:hover { background: #ed1c24; border-color: #ed1c24; }
 .home-background-controls span { margin-left: 8px; color: #fff; font-size: .7rem; }
+.home-background-slideshow:fullscreen { width: 100vw; height: 100vh; min-height: 100vh; border-radius: 0; }
+.home-background-slideshow:fullscreen > img { object-fit: contain; }
+.home-background-slideshow:fullscreen::before { filter: blur(20px); }
 .hero-story { display: grid; grid-template-columns: 1.8fr 1fr; column-gap: 64px; padding: 42px 0 48px; align-items: start; }
 .home-kicker { margin: 0 0 20px; font-size: .65rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 700; }
 .hero-story .home-kicker { grid-column: 1 / -1; color: #c71925; display: flex; gap: 9px; align-items: center; }

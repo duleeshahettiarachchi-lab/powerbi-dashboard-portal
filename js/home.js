@@ -63,6 +63,12 @@
   if (backgroundPrevious) backgroundPrevious.onclick = () => { show(position - 1); schedule(); };
   const backgroundNext = document.getElementById('homeBackgroundNext');
   if (backgroundNext) backgroundNext.onclick = () => { show(position + 1); schedule(); };
+  const backgroundFullscreen = document.getElementById('homeBackgroundFullscreen');
+  if (backgroundFullscreen) backgroundFullscreen.onclick = () => {
+    const slideshow = document.querySelector('.home-background-slideshow');
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (slideshow.requestFullscreen) slideshow.requestFullscreen();
+  };
   stage.onkeydown = event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault(); show(position + (event.key === 'ArrowLeft' ? -1 : 1)); schedule();
