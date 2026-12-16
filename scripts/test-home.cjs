@@ -23,8 +23,8 @@ const assert = require('node:assert/strict');
   await page.goto(base);
   await page.locator('#eventPhoto').evaluate(img => img.decode());
   assert.equal(await page.title(), 'Home | Dashboard Portal');
-  assert.equal(await page.locator('#eventDots button').count(),10);
-  assert.equal(await page.locator('#photoCount').textContent(),'10 of 302 photos');
+  assert.equal(await page.locator('#eventDots button').count(),302);
+  assert.equal(await page.locator('#photoCount').textContent(),'302 photos');
   const selected=[];
   for(let i=0;i<10;i++) {
    selected.push(await page.locator('#eventPhoto').getAttribute('src'));
@@ -32,16 +32,17 @@ const assert = require('node:assert/strict');
    await page.getByRole('button',{name:'Next photo',exact:true}).click();
   }
   assert.equal(new Set(selected).size,10);
+  for(let i=0;i<10;i++) await page.getByRole('button',{name:'Previous photo',exact:true}).click();
   assert.equal(await page.locator('#eventPhoto').getAttribute('src'),selected[0]);
   await page.getByRole('button',{name:'Previous photo',exact:true}).click();
-  assert.equal(await page.locator('#eventPhoto').getAttribute('src'),selected[9]);
+  assert.notEqual(await page.locator('#eventPhoto').getAttribute('src'),selected[0]);
   await page.getByRole('button',{name:'Next photo',exact:true}).click();
   await page.getByRole('button',{name:'Play slideshow',exact:true}).click();
   await page.waitForTimeout(6200);
-  assert.equal(await page.locator('#eventPosition').textContent(),'2 / 10');
+  assert.equal(await page.locator('#eventPosition').textContent(),'2 / 302');
   await page.getByRole('button',{name:'Pause slideshow',exact:true}).click();
   await page.waitForTimeout(6200);
-  assert.equal(await page.locator('#eventPosition').textContent(),'2 / 10');
+  assert.equal(await page.locator('#eventPosition').textContent(),'2 / 302');
   await page.screenshot({path:path.join(process.env.TEMP,'portal-home-desktop.png'),fullPage:true});
   for(const width of [768,390]) {
    await page.setViewportSize({width,height:900});
