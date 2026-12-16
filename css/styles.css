@@ -88,6 +88,7 @@ button, input { font: inherit; }
   font-size: .82rem;
   text-transform: uppercase;
 }
+.site-nav a[href="value-stream-maps.html"] { text-transform: none; }
 .logout-button {
   border: 0;
   background: transparent;
