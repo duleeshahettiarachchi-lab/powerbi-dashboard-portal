@@ -10,10 +10,10 @@
     try { var s = JSON.parse(storage().getItem(key) || 'null'); return s && s.passwordHash === config.passwordHash && (!s.expiresAt || s.expiresAt > Date.now()); } catch (_) { return false; }
   }
   function returnUrl() {
-    var value = new URLSearchParams(location.search).get('returnTo') || 'index.html';
-    return /^(index|dashboards|viewer|snapshot|slideshow|value-stream-maps|manuals)\.html(?:[?#].*)?$/.test(value) ? value : 'index.html';
+    var value = new URLSearchParams(location.search).get('returnTo') || 'dashboards.html';
+    return /^(index|dashboards|viewer|snapshot|slideshow|value-stream-maps|manuals)\.html(?:[?#].*)?$/.test(value) ? value : 'dashboards.html';
   }
-  function redirect() { location.replace('login.html?returnTo=' + encodeURIComponent((location.pathname.split('/').pop() || 'index.html') + location.search)); }
+  function redirect() { location.replace('login.html?returnTo=' + encodeURIComponent((location.pathname.split('/').pop() || 'dashboards.html') + location.search)); }
   async function request(path, data) {
     var response = await fetch('api/' + path, { method: data === undefined ? 'GET' : 'POST', headers: { 'Content-Type': 'application/json', 'X-Portal-Request': '1' }, body: data === undefined ? undefined : JSON.stringify(data), cache: 'no-store' });
     var result = await response.json();
