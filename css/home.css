@@ -19,8 +19,15 @@
 .event-dots button[aria-current="true"]::before { background: var(--powerbi-yellow); }
 .policy-panel { padding: 28px; display: flex; flex-direction: column; align-items: flex-start; background: #f8f9fb; }
 .policy-mark { display: grid; place-items: center; width: 64px; height: 64px; background: var(--blue); color: white; font-size: 1.2rem; font-weight: 800; margin-bottom: 32px; }
-.policy-placeholder { flex: 1; margin: 28px 0; color: var(--muted); font-size: .95rem; }
-.policy-line { display: block; width: 40px; height: 3px; background: var(--powerbi-yellow); }
+.home-content { grid-template-columns: minmax(0, 1fr); }
+.events-panel { width: 100%; }
+.event-stage { aspect-ratio: 16 / 8; max-height: 600px; }
+.policy-statements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; margin: 24px 0 28px; width: 100%; }
+.policy-statements h3 { margin: 0 0 12px; color: var(--blue); font-size: .9rem; }
+.policy-statements p { margin: 0; font-size: 1rem; line-height: 1.9; overflow-wrap: anywhere; }
+.policy-statements [lang="si"] { font-family: "Nirmala UI", "Iskoola Pota", "Noto Sans Sinhala", sans-serif; }
+.policy-mark { margin-bottom: 16px; }
+@media (max-width: 850px) { .policy-statements { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 .home-dashboard-link { display: flex; justify-content: space-between; gap: 16px; width: 100%; padding-top: 20px; border-top: 1px solid var(--line); color: var(--blue); font-size: .85rem; font-weight: 700; }
 @media (max-width: 850px) { .home-content { grid-template-columns: 1fr; } .policy-mark { margin-bottom: 16px; } }
 @media (max-width: 480px) { .home-section-heading { padding: 16px; } .home-content h2 { font-size: 1.25rem; } .photo-count { white-space: normal; text-align: right; } .event-dots { order: 3; justify-content: center; width: 100%; } }
