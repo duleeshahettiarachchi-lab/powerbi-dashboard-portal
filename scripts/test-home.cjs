@@ -20,7 +20,7 @@ const assert = require('node:assert/strict');
   const page = await browser.newPage({viewport:{width:1366,height:900}, reducedMotion:'reduce'});
   const errors=[]; page.on('pageerror', e => errors.push(e.message));
   const base='http://127.0.0.1:'+server.address().port;
-  await page.goto(base);
+  await page.goto(base+'/home.html');
   await page.locator('#eventPhoto').evaluate(img => img.decode());
   assert.equal(await page.title(), 'Home | Dashboard Portal');
   assert.equal(await page.locator('#eventDots button').count(),302);

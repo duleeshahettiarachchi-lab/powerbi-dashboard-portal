@@ -11,7 +11,7 @@
   }
   function returnUrl() {
     var value = new URLSearchParams(location.search).get('returnTo') || 'dashboards.html';
-    return /^(index|dashboards|viewer|snapshot|slideshow|value-stream-maps|manuals)\.html(?:[?#].*)?$/.test(value) ? value : 'dashboards.html';
+    return /^(index|home|dashboards|viewer|snapshot|slideshow|value-stream-maps|manuals)\.html(?:[?#].*)?$/.test(value) ? value : 'dashboards.html';
   }
   function redirect() { location.replace('login.html?returnTo=' + encodeURIComponent((location.pathname.split('/').pop() || 'dashboards.html') + location.search)); }
   async function request(path, data) {

@@ -24,7 +24,7 @@ const assert = require('node:assert/strict');
   await page.evaluate(()=>navigator.serviceWorker.ready);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
   const manifest = await page.evaluate(async()=> (await fetch('manifest.webmanifest')).json());
-  assert.equal(new URL(manifest.start_url,base).href,base+'index.html');
+  assert.equal(new URL(manifest.start_url,base).href,base+'dashboards.html');
   for(const icon of manifest.icons) {
    const dims=await page.evaluate(src=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(`${i.width}x${i.height}`);i.onerror=reject;i.src=src;}),icon.src);
    assert.equal(dims,icon.sizes);
