@@ -65,7 +65,7 @@
 .ambition-number > span { display: none; }
 .ambition h3 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 700; letter-spacing: -.025em; }
 .ambition p { margin: 0; font-size: .63rem; }
-.policy-panel { margin-top: 72px; background: #0054a6; padding: 42px; border-radius: 8px; color: #fff; }
+.policy-panel { margin-top: 72px; background: #010165; padding: 42px; border-radius: 8px; color: #fff; }
 .policy-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
 .policy-heading .home-kicker { color: #ffb3b7; }
 .policy-heading h2 { scroll-margin-top: 120px; margin: 0; font-size: clamp(1.8rem, 3vw, 2.75rem); line-height: 1.18; letter-spacing: -.045em; font-weight: 550; }
