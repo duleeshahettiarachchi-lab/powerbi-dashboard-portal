@@ -5,6 +5,7 @@
   const dots = document.getElementById('eventDots');
   const pause = document.getElementById('pausePhotos');
   const stage = document.getElementById('eventStage');
+  const slideIntervalMs = 3000;
   let selected = [], position = 0, timer;
   let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function schedule() {
@@ -16,7 +17,7 @@
       backgroundPause.textContent = playing ? 'Pause' : 'Play';
       backgroundPause.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
     }
-    if (playing && !document.hidden && selected.length > 1) timer = setInterval(() => show(position + 1), 6000);
+    if (playing && !document.hidden && selected.length > 1) timer = setInterval(() => show(position + 1), slideIntervalMs);
   }
   function show(next) {
     if (!selected.length) return;

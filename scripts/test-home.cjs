@@ -29,19 +29,22 @@ const assert = require('node:assert/strict');
   for(let i=0;i<10;i++) {
    selected.push(await page.locator('#eventPhoto').getAttribute('src'));
    await page.locator('#eventPhoto').evaluate(img => img.decode());
-   await page.getByRole('button',{name:'Next photo',exact:true}).click();
+   await page.locator('#homeBackgroundNext').click();
   }
   assert.equal(new Set(selected).size,10);
-  for(let i=0;i<10;i++) await page.getByRole('button',{name:'Previous photo',exact:true}).click();
+  for(let i=0;i<10;i++) await page.locator('#homeBackgroundPrevious').click();
   assert.equal(await page.locator('#eventPhoto').getAttribute('src'),selected[0]);
-  await page.getByRole('button',{name:'Previous photo',exact:true}).click();
+  await page.locator('#homeBackgroundPrevious').click();
   assert.notEqual(await page.locator('#eventPhoto').getAttribute('src'),selected[0]);
-  await page.getByRole('button',{name:'Next photo',exact:true}).click();
-  await page.getByRole('button',{name:'Play slideshow',exact:true}).click();
-  await page.waitForTimeout(6200);
+  await page.locator('#homeBackgroundNext').click();
+  await page.clock.install();
+  await page.locator('#homeBackgroundPause').click();
+  await page.clock.runFor(2999);
+  assert.equal(await page.locator('#eventPosition').textContent(),'1 / 302');
+  await page.clock.runFor(1);
   assert.equal(await page.locator('#eventPosition').textContent(),'2 / 302');
-  await page.getByRole('button',{name:'Pause slideshow',exact:true}).click();
-  await page.waitForTimeout(6200);
+  await page.locator('#homeBackgroundPause').click();
+  await page.clock.runFor(6000);
   assert.equal(await page.locator('#eventPosition').textContent(),'2 / 302');
   await page.screenshot({path:path.join(process.env.TEMP,'portal-home-desktop.png'),fullPage:true});
   for(const width of [768,390]) {
