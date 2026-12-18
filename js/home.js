@@ -6,6 +6,7 @@
   const pause = document.getElementById('pausePhotos');
   const stage = document.getElementById('eventStage');
   const slideIntervalMs = 3000;
+  const photoLimit = 20;
   let selected = [], position = 0, timer;
   let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function schedule() {
@@ -42,8 +43,13 @@
     const preload = new Image();
     preload.src = selected[(position + 1) % selected.length].src;
   }
-  function loadAllPhotos() {
+  function shufflePhotos() {
     selected = photos.slice();
+    for (let i = selected.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [selected[i], selected[j]] = [selected[j], selected[i]];
+    }
+    selected = selected.slice(0, photoLimit);
     dots.replaceChildren();
     selected.forEach((photo, i) => {
       const dot = document.createElement('button');
@@ -57,7 +63,7 @@
   image.onerror = () => { document.getElementById('photoError').hidden = false; };
   document.getElementById('previousPhoto').onclick = () => { show(position - 1); schedule(); };
   document.getElementById('nextPhoto').onclick = () => { show(position + 1); schedule(); };
-  document.getElementById('shufflePhotos').onclick = loadAllPhotos;
+  document.getElementById('shufflePhotos').onclick = shufflePhotos;
   pause.onclick = () => { playing = !playing; schedule(); };
   const backgroundPause = document.getElementById('homeBackgroundPause');
   if (backgroundPause) backgroundPause.onclick = () => { playing = !playing; schedule(); backgroundPause.textContent = playing ? 'Pause' : 'Play'; backgroundPause.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow'); };
@@ -77,5 +83,5 @@
     }
   };
   document.addEventListener('visibilitychange', schedule);
-  loadAllPhotos();
+  shufflePhotos();
 })();

@@ -23,29 +23,39 @@ const assert = require('node:assert/strict');
   await page.goto(base+'/home.html');
   await page.locator('#eventPhoto').evaluate(img => img.decode());
   assert.equal(await page.title(), 'Home | Dashboard Portal');
-  assert.equal(await page.locator('#eventDots button').count(),302);
-  assert.equal(await page.locator('#photoCount').textContent(),'302 photos');
+  assert.equal(await page.locator('#eventDots button').count(),20);
+  assert.equal(await page.locator('#photoCount').textContent(),'20 photos');
   const selected=[];
-  for(let i=0;i<10;i++) {
+  for(let i=0;i<20;i++) {
    selected.push(await page.locator('#eventPhoto').getAttribute('src'));
    await page.locator('#eventPhoto').evaluate(img => img.decode());
    await page.locator('#homeBackgroundNext').click();
   }
-  assert.equal(new Set(selected).size,10);
-  for(let i=0;i<10;i++) await page.locator('#homeBackgroundPrevious').click();
+  assert.equal(new Set(selected).size,20);
+  for(let i=0;i<20;i++) await page.locator('#homeBackgroundPrevious').click();
   assert.equal(await page.locator('#eventPhoto').getAttribute('src'),selected[0]);
   await page.locator('#homeBackgroundPrevious').click();
   assert.notEqual(await page.locator('#eventPhoto').getAttribute('src'),selected[0]);
   await page.locator('#homeBackgroundNext').click();
   await page.clock.install();
+  await page.clock.pauseAt(new Date());
   await page.locator('#homeBackgroundPause').click();
   await page.clock.runFor(2999);
-  assert.equal(await page.locator('#eventPosition').textContent(),'1 / 302');
+  assert.equal(await page.locator('#eventPosition').textContent(),'1 / 20');
   await page.clock.runFor(1);
-  assert.equal(await page.locator('#eventPosition').textContent(),'2 / 302');
+  assert.equal(await page.locator('#eventPosition').textContent(),'2 / 20');
   await page.locator('#homeBackgroundPause').click();
   await page.clock.runFor(6000);
-  assert.equal(await page.locator('#eventPosition').textContent(),'2 / 302');
+  assert.equal(await page.locator('#eventPosition').textContent(),'2 / 20');
+  await page.locator('#shufflePhotos').dispatchEvent('click');
+  assert.equal(await page.locator('#homeBackgroundPosition').textContent(),'1 / 20');
+  const reshuffled = [];
+  for (let i = 0; i < 20; i++) {
+   reshuffled.push(await page.locator('#eventPhoto').getAttribute('src'));
+   await page.locator('#homeBackgroundNext').click();
+  }
+  assert.equal(new Set(reshuffled).size,20);
+  assert.notDeepEqual(reshuffled,selected);
   await page.screenshot({path:path.join(process.env.TEMP,'portal-home-desktop.png'),fullPage:true});
   for(const width of [768,390]) {
    await page.setViewportSize({width,height:900});
@@ -91,6 +101,6 @@ const assert = require('node:assert/strict');
   await page.getByRole('button',{name:'Hide password'}).click();
   await page.screenshot({path:path.join(process.env.TEMP,'portal-login.png'),fullPage:true});
   assert.deepEqual(errors,[]);
-  console.log('PASS: landing page, 10 distinct photos, photo decoding, wraparound, shuffle, autoplay, pause, responsive widths, dashboard navigation, VSMs casing, resource search, video dialog, page layouts, sign-in controls.');
+  console.log('PASS: landing page, 20 distinct photos, photo decoding, wraparound, shuffle, autoplay, pause, responsive widths, dashboard navigation, VSMs casing, resource search, video dialog, page layouts, sign-in controls.');
  } finally { if(browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
