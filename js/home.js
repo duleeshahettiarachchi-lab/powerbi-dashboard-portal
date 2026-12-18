@@ -43,12 +43,8 @@
     const preload = new Image();
     preload.src = selected[(position + 1) % selected.length].src;
   }
-  function shufflePhotos() {
+  function loadPhotos() {
     selected = photos.slice(0, photoLimit);
-    for (let i = selected.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [selected[i], selected[j]] = [selected[j], selected[i]];
-    }
     dots.replaceChildren();
     selected.forEach((photo, i) => {
       const dot = document.createElement('button');
@@ -62,7 +58,7 @@
   image.onerror = () => { document.getElementById('photoError').hidden = false; };
   document.getElementById('previousPhoto').onclick = () => { show(position - 1); schedule(); };
   document.getElementById('nextPhoto').onclick = () => { show(position + 1); schedule(); };
-  document.getElementById('shufflePhotos').onclick = shufflePhotos;
+  document.getElementById('shufflePhotos').onclick = loadPhotos;
   pause.onclick = () => { playing = !playing; schedule(); };
   const backgroundPause = document.getElementById('homeBackgroundPause');
   if (backgroundPause) backgroundPause.onclick = () => { playing = !playing; schedule(); backgroundPause.textContent = playing ? 'Pause' : 'Play'; backgroundPause.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow'); };
@@ -82,5 +78,5 @@
     }
   };
   document.addEventListener('visibilitychange', schedule);
-  shufflePhotos();
+  loadPhotos();
 })();

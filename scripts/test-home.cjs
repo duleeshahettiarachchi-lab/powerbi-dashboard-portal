@@ -33,7 +33,7 @@ const assert = require('node:assert/strict');
   }
   assert.equal(new Set(selected).size,20);
   const firstTwenty = await page.evaluate(() => window.EVENT_PHOTOS.slice(0,20).map(photo => photo.src));
-  assert.deepEqual([...selected].sort(), [...firstTwenty].sort());
+  assert.deepEqual(selected, firstTwenty);
   for(let i=0;i<20;i++) await page.locator('#homeBackgroundPrevious').click();
   assert.equal(await page.locator('#eventPhoto').getAttribute('src'),selected[0]);
   await page.locator('#homeBackgroundPrevious').click();
@@ -58,7 +58,7 @@ const assert = require('node:assert/strict');
   }
   assert.equal(new Set(reshuffled).size,20);
   assert.deepEqual([...reshuffled].sort(), [...firstTwenty].sort());
-  assert.notDeepEqual(reshuffled,selected);
+  assert.deepEqual(reshuffled,selected);
   await page.screenshot({path:path.join(process.env.TEMP,'portal-home-desktop.png'),fullPage:true});
   for(const width of [768,390]) {
    await page.setViewportSize({width,height:900});
@@ -104,6 +104,6 @@ const assert = require('node:assert/strict');
   await page.getByRole('button',{name:'Hide password'}).click();
   await page.screenshot({path:path.join(process.env.TEMP,'portal-login.png'),fullPage:true});
   assert.deepEqual(errors,[]);
-  console.log('PASS: landing page, 20 distinct photos, photo decoding, wraparound, shuffle, autoplay, pause, responsive widths, dashboard navigation, VSMs casing, resource search, video dialog, page layouts, sign-in controls.');
+  console.log('PASS: landing page, first 20 photos in original order, photo decoding, wraparound, restart, autoplay, pause, responsive widths, dashboard navigation, VSMs casing, resource search, video dialog, page layouts, sign-in controls.');
  } finally { if(browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
