@@ -32,6 +32,8 @@ const assert = require('node:assert/strict');
    await page.locator('#homeBackgroundNext').click();
   }
   assert.equal(new Set(selected).size,20);
+  const firstTwenty = await page.evaluate(() => window.EVENT_PHOTOS.slice(0,20).map(photo => photo.src));
+  assert.deepEqual([...selected].sort(), [...firstTwenty].sort());
   for(let i=0;i<20;i++) await page.locator('#homeBackgroundPrevious').click();
   assert.equal(await page.locator('#eventPhoto').getAttribute('src'),selected[0]);
   await page.locator('#homeBackgroundPrevious').click();
@@ -55,6 +57,7 @@ const assert = require('node:assert/strict');
    await page.locator('#homeBackgroundNext').click();
   }
   assert.equal(new Set(reshuffled).size,20);
+  assert.deepEqual([...reshuffled].sort(), [...firstTwenty].sort());
   assert.notDeepEqual(reshuffled,selected);
   await page.screenshot({path:path.join(process.env.TEMP,'portal-home-desktop.png'),fullPage:true});
   for(const width of [768,390]) {

@@ -44,12 +44,11 @@
     preload.src = selected[(position + 1) % selected.length].src;
   }
   function shufflePhotos() {
-    selected = photos.slice();
+    selected = photos.slice(0, photoLimit);
     for (let i = selected.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [selected[i], selected[j]] = [selected[j], selected[i]];
     }
-    selected = selected.slice(0, photoLimit);
     dots.replaceChildren();
     selected.forEach((photo, i) => {
       const dot = document.createElement('button');
