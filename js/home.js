@@ -13,6 +13,12 @@
     'tpm-133', 'tpm-082', 'tpm-154', 'tpm-060', 'tpm-081'
   ];
   const bySource = new Map(photos.map(photo => [photo.src, photo]));
+  // Keep the presenters above the title in these portrait shots.
+  const presenterFocus = new Map([
+    ['assets/events/tpm-141.jpg', .41],
+    ['assets/events/tpm-138.jpg', .40],
+    ['assets/events/tpm-154.jpg', .33]
+  ]);
   const homePhotos = homeOrder.map(id => bySource.get('assets/events/' + id + '.jpg')).filter(Boolean);
   let selected = homePhotos, position = 0, homePosition = 0, timer;
   let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,8 +40,10 @@
     const background = document.getElementById('homeBackgroundPhoto');
     if (background) {
       background.src = photo.src;
-      background.style.objectPosition = `${(photo.focusX || .5) * 100}% ${(photo.focusY || .5) * 100}%`;
       const slideshow = document.querySelector('.home-background-slideshow');
+      const focusY = selected === homePhotos ? presenterFocus.get(photo.src) : undefined;
+      slideshow.classList.toggle('show-presenters', focusY !== undefined);
+      background.style.objectPosition = `${(photo.focusX || .5) * 100}% ${(focusY ?? photo.focusY ?? .5) * 100}%`;
       slideshow.style.setProperty('--slideshow-bg', `url("${photo.src}")`);
       slideshow.style.backgroundImage = `url("${photo.src}")`;
       background.alt = photo.collection + ' — event photo ' + (position + 1) + ' of ' + selected.length;
