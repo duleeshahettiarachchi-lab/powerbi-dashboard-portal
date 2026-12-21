@@ -78,7 +78,8 @@
 .policy-statements h3 { display: flex; gap: 10px; align-items: center; margin: 0 0 22px; font-size: .8rem; font-weight: 600; }
 .policy-statements h3 span { background: #fff0f1; color: #b91c27; border-radius: 3px; padding: 4px 6px; font: 600 .6rem 'Segoe UI',sans-serif; }
 .policy-statements p { color: #545e6b; font-size: .92rem; line-height: 1.95; margin: 0; overflow-wrap: anywhere; }
-.policy-statements [lang="si"] { font-family: "Nirmala UI", "Iskoola Pota", "Noto Sans Sinhala", sans-serif; }
+.policy-statements [lang="si"] { font-family: "Nirmala UI", "Iskoola Pota", "Noto Sans Sinhala", sans-serif; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e4e7ec; }
+.policy-statements [lang="si"] p + p { margin-top: 12px; }
 .policy-footnote { display: flex; justify-content: space-between; gap: 16px; margin-top: 22px; color: #727c89; font-size: .63rem; }
 .portal-links { margin-top: 36px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
 .portal-links a { display: flex; align-items: center; gap: 14px; padding: 24px 18px; border-bottom: 2px solid #dce0e6; }
