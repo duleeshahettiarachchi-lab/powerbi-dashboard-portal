@@ -90,10 +90,9 @@ const assert = require('node:assert/strict');
     if(width!==768) await page.screenshot({path:path.join(process.env.TEMP,'portal-'+route+'-'+width+'.png'),fullPage:true});
    }
    if(route==='value-stream-maps') {
-    await page.getByRole('button',{name:/Watch Video/}).first().click();
-    assert(await page.locator('#vsmPlayer').isVisible());
-    await page.locator('#vsmClose').click();
-    assert(!(await page.locator('#vsmPlayer').isVisible()));
+    assert.equal(await page.getByRole('button',{name:/Watch Video/}).count(),0);
+    assert.equal(await page.locator('video').count(),0);
+    assert.equal(await page.locator('#vsmGrid a.vsm-pdf').count(),3);
    }
   }
   await page.route('**/api/session',route=>route.fulfill({json:{role:null}}));
@@ -104,6 +103,6 @@ const assert = require('node:assert/strict');
   await page.getByRole('button',{name:'Hide password'}).click();
   await page.screenshot({path:path.join(process.env.TEMP,'portal-login.png'),fullPage:true});
   assert.deepEqual(errors,[]);
-  console.log('PASS: landing page, first 20 photos in original order, photo decoding, wraparound, restart, autoplay, pause, responsive widths, dashboard navigation, VSMs casing, resource search, video dialog, page layouts, sign-in controls.');
+  console.log('PASS: landing page, first 20 photos in original order, photo decoding, wraparound, restart, autoplay, pause, responsive widths, dashboard navigation, VSMs casing, resource search, PDF-only VSM cards, page layouts, sign-in controls.');
  } finally { if(browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
