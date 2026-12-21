@@ -6,8 +6,15 @@
   const pause = document.getElementById('pausePhotos');
   const stage = document.getElementById('eventStage');
   const slideIntervalMs = 3000;
-  const photoLimit = 20;
-  let selected = [], position = 0, timer;
+  const homeOrder = [
+    'tpm-001', 'events-004', 'tpm-004', 'tpm-002', 'events-001',
+    'tpm-011', 'tpm-141', 'tpm-131', 'tpm-199', 'tpm-059',
+    'events-099', 'tpm-195', 'tpm-138', 'tpm-071', 'tpm-036',
+    'tpm-133', 'tpm-082', 'tpm-154', 'tpm-060', 'tpm-081'
+  ];
+  const bySource = new Map(photos.map(photo => [photo.src, photo]));
+  const homePhotos = homeOrder.map(id => bySource.get('assets/events/' + id + '.jpg')).filter(Boolean);
+  let selected = homePhotos, position = 0, homePosition = 0, timer;
   let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function schedule() {
     clearInterval(timer);
@@ -31,7 +38,7 @@
       const slideshow = document.querySelector('.home-background-slideshow');
       slideshow.style.setProperty('--slideshow-bg', `url("${photo.src}")`);
       slideshow.style.backgroundImage = `url("${photo.src}")`;
-      background.alt = 'TPM training program event photo ' + (position + 1) + ' of ' + selected.length;
+      background.alt = photo.collection + ' — event photo ' + (position + 1) + ' of ' + selected.length;
       document.getElementById('homeBackgroundPosition').textContent = (position + 1) + ' / ' + selected.length;
     }
     document.getElementById('photoError').hidden = true;
@@ -44,7 +51,6 @@
     preload.src = selected[(position + 1) % selected.length].src;
   }
   function loadPhotos() {
-    selected = photos.slice(0, photoLimit);
     dots.replaceChildren();
     selected.forEach((photo, i) => {
       const dot = document.createElement('button');
@@ -67,11 +73,19 @@
   const backgroundNext = document.getElementById('homeBackgroundNext');
   if (backgroundNext) backgroundNext.onclick = () => { show(position + 1); schedule(); };
   const backgroundFullscreen = document.getElementById('homeBackgroundFullscreen');
+  const slideshow = document.querySelector('.home-background-slideshow');
   if (backgroundFullscreen) backgroundFullscreen.onclick = () => {
-    const slideshow = document.querySelector('.home-background-slideshow');
     if (document.fullscreenElement) document.exitFullscreen();
     else if (slideshow.requestFullscreen) slideshow.requestFullscreen();
   };
+  if (backgroundFullscreen) slideshow.addEventListener('fullscreenchange', () => {
+    const fullscreen = document.fullscreenElement === slideshow;
+    if (fullscreen) homePosition = position;
+    selected = fullscreen ? photos : homePhotos;
+    backgroundFullscreen.textContent = fullscreen ? 'Exit full screen' : 'Full screen';
+    show(fullscreen ? 0 : homePosition);
+    schedule();
+  });
   stage.onkeydown = event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault(); show(position + (event.key === 'ArrowLeft' ? -1 : 1)); schedule();
